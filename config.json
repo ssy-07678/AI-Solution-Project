@@ -1,0 +1,28 @@
+{
+  "data": {
+    "path": "data/proj_machine_readings.csv",
+    "target_column": "maintenance_required",
+    "timestamp_column": "timestamp",
+    "machine_id_column": "machine_id",
+    "feature_columns": [
+      "temperature",
+      "vibration",
+      "humidity",
+      "pressure",
+      "energy_consumption"
+    ]
+  },
+  "split": {
+    "method": "chronological",
+    "test_size": 0.2
+  },
+  "training": {
+    "cv_method": "time_series",
+    "cv_splits": 5,
+    "primary_metric": "recall",
+    "random_state": 42
+  },
+  "output": {
+    "model_directory": "saved_model"
+  }
+}
