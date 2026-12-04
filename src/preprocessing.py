@@ -14,7 +14,7 @@ DEFAULT_SETTINGS = {
     'imputation_strategy': 'median',
     'scale_features': True,
     'vibration_column': 'vibration',
-    'categorical_columns': ['failure_type', 'machine_status'],   # one-hot encoded when they are features
+    'categorical_columns': ['failure_type', 'machine_status'],   
 }
 VALID_STRATEGIES = ('mean', 'median', 'most_frequent')
 
@@ -49,10 +49,10 @@ class MachinePreprocessor:
         # (sign error found in the EDA). Raises TypeError if the input is not a DataFrame.
         if not isinstance(X, pd.DataFrame):
             raise TypeError(f'X must be a pandas DataFrame, got {type(X).__name__}.')
-        X = X.copy()                                  # keep the original data unchanged
+        X = X.copy()                                  
         column = self.settings['vibration_column']
-        if column in X.columns:                       # skip if vibration is not one of the features
-            X[column] = X[column].abs()               # abs() removes the minus sign
+        if column in X.columns:                       
+            X[column] = X[column].abs()               
         return X
 
     def build(self) -> Pipeline:
