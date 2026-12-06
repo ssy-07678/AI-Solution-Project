@@ -1,4 +1,4 @@
-# Evaluate the saved models on the test rows and rank the features.
+# Evaluate the saved models on the held-out test rows and rank the features.
 import argparse
 import json
 import logging
@@ -71,6 +71,11 @@ def save_graphs(y_test: pd.Series, predictions: np.ndarray, importance: pd.DataF
     plt.close(ax.figure)
 
 
+def format_scores(scores: pd.Series | pd.DataFrame) -> str:
+    # Return the scores as text with four decimal places.
+    return scores.to_string(float_format=lambda value: f'{value:.4f}')
+
+
 def evaluate_model(name: str, stage: str, config: dict[str, Any], X_test: pd.DataFrame,
                    y_test: pd.Series, run_id: str | None = None) -> dict[str, float]:
     # Load one saved model, score it on the test rows and save the scores, graphs and ranking.
@@ -97,12 +102,16 @@ def evaluate_model(name: str, stage: str, config: dict[str, Any], X_test: pd.Dat
     }
     (directory / 'test_metrics.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
 
-    LOGGER.info('\n========== %s | %s | TEST ==========', name.upper(), stage.upper())
-    LOGGER.info('Model file: %s', model_path.name)
-    LOGGER.info('Test scores:\n%s', pd.Series(metrics).to_string(float_format=lambda v: f'{v:.4f}'))
-    LOGGER.info('Test confusion matrix (rows=actual, cols=predicted; labels 0,1):\n%s', matrix)
-    LOGGER.info('Top 5 features:\n%s', importance.head(5).to_string(index=False))
-    LOGGER.info('Saved test results: %s', directory)
+    # One message per model, ending with a blank line, so the blocks are easy to tell apart.
+    LOGGER.info(
+        '%s | %s | TEST (model file: %s)\n'
+        'Test scores:\n%s\n'
+        'Confusion matrix (rows=actual, cols=predicted; labels 0,1):\n%s\n'
+        'Top 5 features:\n%s\n'
+        'Saved to: %s\n',
+        name.upper(), stage.upper(), model_path.name, format_scores(pd.Series(metrics)),
+        matrix, importance.head(5).to_string(index=False), directory,
+    )
     return metrics
 
 
@@ -123,8 +132,11 @@ def main() -> None:
     _, X_test, _, y_test = split_data(load_data(config), config)
     LOGGER.info('Test rows: %s | stage: %s', f'{len(X_test):,}', args.stage)
     names = list(CLASSIFIERS) if args.model == 'all' else [args.model]
-    for name in names:
-        evaluate_model(name, args.stage, config, X_test, y_test, args.run_id)
+    results = {name: evaluate_model(name, args.stage, config, X_test, y_test, args.run_id)
+               for name in names}
+    # One table with all the models side by side.
+    LOGGER.info('Test scores for all models (%s stage):\n%s', args.stage,
+                format_scores(pd.DataFrame(results).T))
 
 
 if __name__ == '__main__':
