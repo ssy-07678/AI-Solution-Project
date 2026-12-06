@@ -36,7 +36,7 @@
   "training": {
     "cv_method": "time_series",
     "cv_splits": 5,
-    "primary_metric": "recall",
+    "primary_metric": "f1",
     "random_state": 42,
     "scoring_metrics": [
       "accuracy",
@@ -80,23 +80,9 @@
       },
       "search_method": "grid",
       "param_grid": {
-        "max_depth": [
-          3,
-          5,
-          10,
-          15,
-          null
-        ],
-        "min_samples_leaf": [
-          1,
-          5,
-          10,
-          20
-        ],
-        "class_weight": [
-          null,
-          "balanced"
-        ]
+          "max_depth": [1, 2, 3, 4, 5, null],
+          "min_samples_leaf": [1, 5, 10, 20],
+          "class_weight": [null, "balanced"]
       }
     },
     "random_forest": {
@@ -106,35 +92,13 @@
         "class_weight": null
       },
       "search_method": "random",
-      "n_iter": 20,
+      "n_iter": 1,
       "param_distributions": {
-        "n_estimators": [
-          100,
-          200,
-          300
-        ],
-        "max_depth": [
-          5,
-          10,
-          15,
-          null
-        ],
-        "min_samples_leaf": [
-          1,
-          5,
-          10,
-          20
-        ],
-        "max_features": [
-          "sqrt",
-          "log2",
-          0.5
-        ],
-        "class_weight": [
-          null,
-          "balanced",
-          "balanced_subsample"
-        ]
+        "n_estimators": [5],
+        "max_depth": [5],
+        "min_samples_leaf": [1],
+        "max_features": [0.5],
+        "class_weight": [null]
       }
     }
   },
