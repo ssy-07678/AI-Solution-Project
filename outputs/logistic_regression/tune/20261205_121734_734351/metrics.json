@@ -1,0 +1,88 @@
+{
+  "model": "logistic_regression",
+  "stage": "tune",
+  "run_id": "20261205_121734_734351",
+  "evaluation_split": "time_series_cross_validation_training_only",
+  "cv_splits": 5,
+  "primary_metric": "recall",
+  "training_rows": 80000,
+  "validation_rows": 66665,
+  "feature_columns": [
+    "temperature",
+    "vibration",
+    "humidity",
+    "pressure",
+    "energy_consumption",
+    "machine_status",
+    "anomaly_flag",
+    "predicted_remaining_life",
+    "failure_type"
+  ],
+  "scale_features": true,
+  "training_mean": {
+    "accuracy": 0.9924886226207013,
+    "balanced_accuracy": 0.9953251027912314,
+    "precision": 0.9632291090493548,
+    "recall": 1.0,
+    "f1": 0.9812635168285126,
+    "average_precision": 0.9999793038091358
+  },
+  "validation_mean": {
+    "accuracy": 0.9920948023700593,
+    "balanced_accuracy": 0.9950845237576379,
+    "precision": 0.9612001865411696,
+    "recall": 1.0,
+    "f1": 0.9802115142051804,
+    "average_precision": 0.9999850466441697
+  },
+  "validation_std": {
+    "accuracy": 0.0007187668822147008,
+    "balanced_accuracy": 0.000420370733880113,
+    "precision": 0.004243125539040909,
+    "recall": 0.0,
+    "f1": 0.002207942095374106,
+    "average_precision": 1.7845996328400478e-05
+  },
+  "pooled_validation_metrics": {
+    "accuracy": 0.9920948023700592,
+    "balanced_accuracy": 0.9950823037587249,
+    "precision": 0.9612784717119764,
+    "recall": 1.0,
+    "f1": 0.9802569962162365,
+    "average_precision": 0.9999754803590286
+  },
+  "confusion_matrix": [
+    [
+      53055,
+      527
+    ],
+    [
+      0,
+      13083
+    ]
+  ],
+  "classifier_params": {
+    "C": 10.0,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 1000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "best_search_params": {
+    "classifier__C": 10.0,
+    "classifier__class_weight": "balanced"
+  },
+  "fit_seconds": 17.748889654000095,
+  "validation_seconds": 5.16946289800012,
+  "total_seconds": 24.548477537000053,
+  "model_path": "saved_model/logistic_regression/tune/20261205_121734_734351.joblib"
+}

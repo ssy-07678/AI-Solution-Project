@@ -1,0 +1,80 @@
+{
+  "model": "decision_tree",
+  "stage": "baseline",
+  "run_id": "20261205_120739_629248",
+  "evaluation_split": "time_series_cross_validation_training_only",
+  "cv_splits": 5,
+  "primary_metric": "recall",
+  "training_rows": 80000,
+  "validation_rows": 66665,
+  "feature_columns": [
+    "temperature",
+    "vibration",
+    "humidity",
+    "pressure",
+    "energy_consumption"
+  ],
+  "scale_features": false,
+  "training_mean": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "average_precision": 1.0
+  },
+  "validation_mean": {
+    "accuracy": 0.784924623115578,
+    "balanced_accuracy": 0.6776986928675548,
+    "precision": 0.45629178327441294,
+    "recall": 0.5012455523112195,
+    "f1": 0.47769005053950087,
+    "average_precision": 0.32658631210917266
+  },
+  "validation_std": {
+    "accuracy": 0.003666847730709652,
+    "balanced_accuracy": 0.0009001347104237177,
+    "precision": 0.006360284140726237,
+    "recall": 0.0046629042027359355,
+    "f1": 0.004626997652931317,
+    "average_precision": 0.006021116158481937
+  },
+  "pooled_validation_metrics": {
+    "accuracy": 0.7849246231155779,
+    "balanced_accuracy": 0.6777525289940787,
+    "precision": 0.45634175189591597,
+    "recall": 0.5013376136971642,
+    "f1": 0.47778263403263405,
+    "average_precision": 0.3266437314870459
+  },
+  "confusion_matrix": [
+    [
+      45768,
+      7814
+    ],
+    [
+      6524,
+      6559
+    ]
+  ],
+  "classifier_params": {
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 42,
+    "splitter": "best"
+  },
+  "best_search_params": null,
+  "fit_seconds": 1.9677425800000492,
+  "validation_seconds": 5.896867336000014,
+  "total_seconds": 9.199654670999962,
+  "model_path": "saved_model/sensor_only/decision_tree/baseline/20261205_120739_629248.joblib"
+}
