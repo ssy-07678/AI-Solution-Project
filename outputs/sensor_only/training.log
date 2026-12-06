@@ -1,0 +1,109 @@
+12:07:39 | INFO | Run: 20261205_120739_629248 | stage: baseline
+12:07:41 | INFO | Loaded 100,000 rows | training: 80,000 | reserved test: 20,000
+12:07:41 | INFO | Training maintenance rate: 19.65% | features: 5
+12:07:41 | INFO | ========== LOGISTIC_REGRESSION | BASELINE ==========
+12:07:41 | INFO | Feature scaling: True
+12:07:41 | INFO | Fold 1/5 | train: 13,335 | validation: 13,333
+12:07:41 | INFO | Fold 1 complete | recall: 0.1257 | F1: 0.2230 | 0.31s
+12:07:41 | INFO | Fold 2/5 | train: 26,668 | validation: 13,333
+12:07:41 | INFO | Fold 2 complete | recall: 0.1409 | F1: 0.2463 | 0.27s
+12:07:41 | INFO | Fold 3/5 | train: 40,001 | validation: 13,333
+12:07:42 | INFO | Fold 3 complete | recall: 0.1125 | F1: 0.2017 | 0.50s
+12:07:42 | INFO | Fold 4/5 | train: 53,334 | validation: 13,333
+12:07:42 | INFO | Fold 4 complete | recall: 0.1186 | F1: 0.2115 | 0.56s
+12:07:42 | INFO | Fold 5/5 | train: 66,667 | validation: 13,333
+12:07:43 | INFO | Fold 5 complete | recall: 0.1212 | F1: 0.2157 | 0.52s
+12:07:43 | INFO | Fitting baseline on all training records...
+12:07:43 | INFO | Full training fit completed in 0.17s
+12:07:43 | INFO | Mean cross-validation scores:
+                   Training  Validation  Val SD
+accuracy             0.8274      0.8276  0.0045
+balanced_accuracy    0.5620      0.5616  0.0048
+precision            0.9761      0.9811  0.0053
+recall               0.1247      0.1237  0.0096
+f1                   0.2211      0.2196  0.0150
+average_precision    0.4954      0.4957  0.0096
+12:07:43 | INFO | Pooled validation scores (66,665 rows):
+accuracy            0.8276
+balanced_accuracy   0.5616
+precision           0.9812
+recall              0.1237
+f1                  0.2198
+average_precision   0.4957
+12:07:43 | INFO | Validation confusion matrix (rows=actual, cols=predicted; labels 0,1):
+[[53551    31]
+ [11464  1619]]
+12:07:45 | INFO | Saved pipeline: /workspaces/AI-Solution-Project/saved_model/sensor_only/logistic_regression/baseline/20261205_120739_629248.joblib
+12:07:45 | INFO | Saved metrics and graphs: /workspaces/AI-Solution-Project/outputs/sensor_only/logistic_regression/baseline/20261205_120739_629248
+12:07:45 | INFO | Model completed in 4.16s
+12:07:45 | INFO | ========== DECISION_TREE | BASELINE ==========
+12:07:45 | INFO | Feature scaling: False
+12:07:45 | INFO | Fold 1/5 | train: 13,335 | validation: 13,333
+12:07:45 | INFO | Fold 1 complete | recall: 0.5072 | F1: 0.4777 | 0.45s
+12:07:45 | INFO | Fold 2/5 | train: 26,668 | validation: 13,333
+12:07:46 | INFO | Fold 2 complete | recall: 0.4955 | F1: 0.4741 | 0.67s
+12:07:46 | INFO | Fold 3/5 | train: 40,001 | validation: 13,333
+12:07:47 | INFO | Fold 3 complete | recall: 0.4972 | F1: 0.4715 | 1.23s
+12:07:47 | INFO | Fold 4/5 | train: 53,334 | validation: 13,333
+12:07:49 | INFO | Fold 4 complete | recall: 0.5061 | F1: 0.4845 | 1.47s
+12:07:49 | INFO | Fold 5/5 | train: 66,667 | validation: 13,333
+12:07:51 | INFO | Fold 5 complete | recall: 0.5002 | F1: 0.4807 | 2.06s
+12:07:51 | INFO | Fitting baseline on all training records...
+12:07:53 | INFO | Full training fit completed in 1.97s
+12:07:53 | INFO | Mean cross-validation scores:
+                   Training  Validation  Val SD
+accuracy             1.0000      0.7849  0.0037
+balanced_accuracy    1.0000      0.6777  0.0009
+precision            1.0000      0.4563  0.0064
+recall               1.0000      0.5012  0.0047
+f1                   1.0000      0.4777  0.0046
+average_precision    1.0000      0.3266  0.0060
+12:07:53 | INFO | Pooled validation scores (66,665 rows):
+accuracy            0.7849
+balanced_accuracy   0.6778
+precision           0.4563
+recall              0.5013
+f1                  0.4778
+average_precision   0.3266
+12:07:53 | INFO | Validation confusion matrix (rows=actual, cols=predicted; labels 0,1):
+[[45768  7814]
+ [ 6524  6559]]
+12:07:54 | INFO | Saved pipeline: /workspaces/AI-Solution-Project/saved_model/sensor_only/decision_tree/baseline/20261205_120739_629248.joblib
+12:07:54 | INFO | Saved metrics and graphs: /workspaces/AI-Solution-Project/outputs/sensor_only/decision_tree/baseline/20261205_120739_629248
+12:07:54 | INFO | Model completed in 9.23s
+12:07:54 | INFO | ========== RANDOM_FOREST | BASELINE ==========
+12:07:54 | INFO | Feature scaling: False
+12:07:54 | INFO | Fold 1/5 | train: 13,335 | validation: 13,333
+12:08:02 | INFO | Fold 1 complete | recall: 0.4132 | F1: 0.5840 | 7.63s
+12:08:02 | INFO | Fold 2/5 | train: 26,668 | validation: 13,333
+12:08:18 | INFO | Fold 2 complete | recall: 0.4063 | F1: 0.5770 | 15.71s
+12:08:18 | INFO | Fold 3/5 | train: 40,001 | validation: 13,333
+12:08:42 | INFO | Fold 3 complete | recall: 0.3975 | F1: 0.5674 | 24.53s
+12:08:42 | INFO | Fold 4/5 | train: 53,334 | validation: 13,333
+12:09:16 | INFO | Fold 4 complete | recall: 0.4135 | F1: 0.5840 | 33.85s
+12:09:16 | INFO | Fold 5/5 | train: 66,667 | validation: 13,333
+12:10:00 | INFO | Fold 5 complete | recall: 0.4070 | F1: 0.5767 | 43.73s
+12:10:00 | INFO | Fitting baseline on all training records...
+12:10:46 | INFO | Full training fit completed in 46.56s
+12:10:46 | INFO | Mean cross-validation scores:
+                   Training  Validation  Val SD
+accuracy             0.9999      0.8832  0.0019
+balanced_accuracy    0.9998      0.7034  0.0030
+precision            1.0000      0.9929  0.0025
+recall               0.9997      0.4075  0.0058
+f1                   0.9998      0.5778  0.0061
+average_precision    1.0000      0.5949  0.0102
+12:10:46 | INFO | Pooled validation scores (66,665 rows):
+accuracy            0.8832
+balanced_accuracy   0.7035
+precision           0.9929
+recall              0.4076
+f1                  0.5780
+average_precision   0.5950
+12:10:46 | INFO | Validation confusion matrix (rows=actual, cols=predicted; labels 0,1):
+[[53544    38]
+ [ 7750  5333]]
+12:10:51 | INFO | Saved pipeline: /workspaces/AI-Solution-Project/saved_model/sensor_only/random_forest/baseline/20261205_120739_629248.joblib
+12:10:51 | INFO | Saved metrics and graphs: /workspaces/AI-Solution-Project/outputs/sensor_only/random_forest/baseline/20261205_120739_629248
+12:10:51 | INFO | Model completed in 176.81s
+12:10:51 | INFO | All requested models completed in 191.88s. Test set not evaluated.

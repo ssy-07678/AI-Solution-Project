@@ -1,0 +1,6 @@
+fold,train_rows,validation_rows,train_accuracy,train_balanced_accuracy,train_precision,train_recall,train_f1,train_average_precision,validation_accuracy,validation_balanced_accuracy,validation_precision,validation_recall,validation_f1,validation_average_precision,elapsed_seconds
+1,13335,13333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,2.054986017000374
+2,26668,13333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,3.4048508609994315
+3,40001,13333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,5.141937544999564
+4,53334,13333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,6.734766297000533
+5,66667,13333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,8.513570462999269

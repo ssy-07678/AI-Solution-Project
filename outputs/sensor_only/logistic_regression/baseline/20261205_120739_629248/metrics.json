@@ -1,0 +1,81 @@
+{
+  "model": "logistic_regression",
+  "stage": "baseline",
+  "run_id": "20261205_120739_629248",
+  "evaluation_split": "time_series_cross_validation_training_only",
+  "cv_splits": 5,
+  "primary_metric": "recall",
+  "training_rows": 80000,
+  "validation_rows": 66665,
+  "feature_columns": [
+    "temperature",
+    "vibration",
+    "humidity",
+    "pressure",
+    "energy_consumption"
+  ],
+  "scale_features": true,
+  "training_mean": {
+    "accuracy": 0.8273610033553954,
+    "balanced_accuracy": 0.561960394211771,
+    "precision": 0.9761496860846469,
+    "recall": 0.12467206157674167,
+    "f1": 0.2210604228380028,
+    "average_precision": 0.49537717724328656
+  },
+  "validation_mean": {
+    "accuracy": 0.8275706892672317,
+    "balanced_accuracy": 0.5615839473212452,
+    "precision": 0.9811117038829359,
+    "recall": 0.12374612536220338,
+    "f1": 0.21964531301156995,
+    "average_precision": 0.49569884320706414
+  },
+  "validation_std": {
+    "accuracy": 0.004525541295071837,
+    "balanced_accuracy": 0.004769392474561882,
+    "precision": 0.005300694618558236,
+    "recall": 0.009560842717318637,
+    "f1": 0.01499228800034588,
+    "average_precision": 0.009551060288961718
+  },
+  "pooled_validation_metrics": {
+    "accuracy": 0.8275706892672317,
+    "balanced_accuracy": 0.5615849116279114,
+    "precision": 0.9812121212121212,
+    "recall": 0.1237483757547963,
+    "f1": 0.21977872802552095,
+    "average_precision": 0.4956577932738546
+  },
+  "confusion_matrix": [
+    [
+      53551,
+      31
+    ],
+    [
+      11464,
+      1619
+    ]
+  ],
+  "classifier_params": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 1000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "best_search_params": null,
+  "fit_seconds": 0.17280416500000229,
+  "validation_seconds": 2.1885952600000564,
+  "total_seconds": 4.132712050000009,
+  "model_path": "saved_model/sensor_only/logistic_regression/baseline/20261205_120739_629248.joblib"
+}
