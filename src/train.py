@@ -1,6 +1,6 @@
 """Run baseline training or tuning and save individual model results.
 Run from the project root use: python -m src.train --model all --stage baseline
-Test set used for final evaluation.
+The held-out test set is reserved for the separate evaluation script.
 """
 import argparse
 import json
@@ -206,10 +206,13 @@ def main() -> None:
     parser.add_argument("--model", choices=["all", *CLASSIFIERS], default="all")
     parser.add_argument("--stage", choices=["baseline", "tune"], default="baseline")
     parser.add_argument("--config", default="config.json", help="Path to project configuration")
+    parser.add_argument("--run-id", help="Optional unique run ID for coordinating training and evaluation")
     args = parser.parse_args()
+    if args.run_id and (not args.run_id.replace("_", "").replace("-", "").isalnum()):
+        parser.error("--run-id must contain only letters, numbers, underscores or hyphens.")
     config = load_config(args.config)
     configure_logging(PROJECT_ROOT / config["output"]["log_file"])
-    run_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    run_id = args.run_id or datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     LOGGER.info("Run: %s | stage: %s", run_id, args.stage)
     start = perf_counter()
     raw = load_data(config)
