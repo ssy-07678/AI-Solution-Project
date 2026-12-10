@@ -1,12 +1,9 @@
-
 {
     "name": "EGT309 Python Environment",
-
     "build": {
         "dockerfile": "../Dockerfile",
         "context": ".."
     },
-
     "customizations": {
         "vscode": {
             "extensions": [
@@ -15,6 +12,8 @@
             ]
         }
     },
-
-    "forwardPorts": [8888]
+    "forwardPorts": [
+        8888
+    ],
+    "overrideCommand": true
 }
