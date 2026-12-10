@@ -1,0 +1,16 @@
+feature,importance
+categories__machine_status_2,0.4564414012125868
+numbers__anomaly_flag,0.4419734738887154
+numbers__predicted_remaining_life,0.10158512489869774
+numbers__humidity,0.0
+numbers__vibration,0.0
+numbers__energy_consumption,0.0
+numbers__temperature,0.0
+numbers__pressure,0.0
+categories__failure_type_Electrical Fault,0.0
+categories__failure_type_Overheating,0.0
+categories__failure_type_Normal,0.0
+categories__failure_type_Pressure Drop,0.0
+categories__failure_type_Vibration Issue,0.0
+categories__machine_status_0,0.0
+categories__machine_status_1,0.0

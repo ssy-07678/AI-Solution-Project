@@ -1,0 +1,86 @@
+{
+  "model": "random_forest",
+  "stage": "baseline",
+  "run_id": "20261205_120739_629248",
+  "evaluation_split": "time_series_cross_validation_training_only",
+  "cv_splits": 5,
+  "primary_metric": "recall",
+  "training_rows": 80000,
+  "validation_rows": 66665,
+  "feature_columns": [
+    "temperature",
+    "vibration",
+    "humidity",
+    "pressure",
+    "energy_consumption"
+  ],
+  "scale_features": false,
+  "training_mean": {
+    "accuracy": 0.9999407542801452,
+    "balanced_accuracy": 0.9998493120194952,
+    "precision": 1.0,
+    "recall": 0.9996986240389905,
+    "f1": 0.9998492714014905,
+    "average_precision": 1.0
+  },
+  "validation_mean": {
+    "accuracy": 0.8831770794269858,
+    "balanced_accuracy": 0.7033933955576404,
+    "precision": 0.9929018218354797,
+    "recall": 0.40749589395720653,
+    "f1": 0.5778197056477755,
+    "average_precision": 0.5949106735388028
+  },
+  "validation_std": {
+    "accuracy": 0.0018509514577437379,
+    "balanced_accuracy": 0.002973996129148231,
+    "precision": 0.002514655603855123,
+    "recall": 0.005847600273746286,
+    "f1": 0.00611831488395299,
+    "average_precision": 0.010218237304521727
+  },
+  "pooled_validation_metrics": {
+    "accuracy": 0.8831770794269856,
+    "balanced_accuracy": 0.7034595132207091,
+    "precision": 0.9929249674176132,
+    "recall": 0.4076282198272567,
+    "f1": 0.5779776742169719,
+    "average_precision": 0.5949808788934796
+  },
+  "confusion_matrix": [
+    [
+      53544,
+      38
+    ],
+    [
+      7750,
+      5333
+    ]
+  ],
+  "classifier_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "best_search_params": null,
+  "fit_seconds": 46.55852528200012,
+  "validation_seconds": 125.48589271499998,
+  "total_seconds": 176.78500579900003,
+  "model_path": "saved_model/sensor_only/random_forest/baseline/20261205_120739_629248.joblib"
+}

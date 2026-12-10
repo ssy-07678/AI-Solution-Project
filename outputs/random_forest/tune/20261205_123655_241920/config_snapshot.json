@@ -1,0 +1,146 @@
+{
+  "data": {
+    "path": "data/proj_machine_readings.csv",
+    "target_column": "maintenance_required",
+    "timestamp_column": "timestamp",
+    "machine_id_column": "machine_id",
+    "feature_columns": [
+      "temperature",
+      "vibration",
+      "humidity",
+      "pressure",
+      "energy_consumption",
+      "machine_status",
+      "anomaly_flag",
+      "predicted_remaining_life",
+      "failure_type"
+    ],
+    "sqlite": {
+      "database_path": ":memory:",
+      "table_name": "machine_readings"
+    }
+  },
+  "split": {
+    "method": "chronological",
+    "test_size": 0.2
+  },
+  "preprocessing": {
+    "imputation_strategy": "median",
+    "scale_features": true,
+    "vibration_column": "vibration",
+    "categorical_columns": [
+      "failure_type",
+      "machine_status"
+    ]
+  },
+  "training": {
+    "cv_method": "time_series",
+    "cv_splits": 5,
+    "primary_metric": "f1",
+    "random_state": 42,
+    "scoring_metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "precision",
+      "recall",
+      "f1",
+      "average_precision"
+    ],
+    "n_jobs": -1,
+    "verbose": 3,
+    "return_train_score": true
+  },
+  "models": {
+    "logistic_regression": {
+      "scale_features": true,
+      "baseline_params": {
+        "max_iter": 1000
+      },
+      "search_method": "grid",
+      "param_grid": {
+        "C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "class_weight": [
+          null,
+          "balanced"
+        ]
+      }
+    },
+    "decision_tree": {
+      "scale_features": false,
+      "baseline_params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "search_method": "grid",
+      "param_grid": {
+        "max_depth": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          null
+        ],
+        "min_samples_leaf": [
+          1,
+          5,
+          10,
+          20
+        ],
+        "class_weight": [
+          null,
+          "balanced"
+        ]
+      }
+    },
+    "random_forest": {
+      "scale_features": false,
+      "baseline_params": {
+        "n_estimators": 100,
+        "class_weight": null
+      },
+      "search_method": "random",
+      "n_iter": 20,
+      "param_distributions": {
+        "n_estimators": [
+          5,
+          10,
+          20,
+          50,
+          100
+        ],
+        "max_depth": [
+          3,
+          5,
+          10,
+          null
+        ],
+        "min_samples_leaf": [
+          1,
+          5,
+          10
+        ],
+        "max_features": [
+          "sqrt",
+          0.5
+        ],
+        "class_weight": [
+          null,
+          "balanced_subsample"
+        ]
+      }
+    }
+  },
+  "output": {
+    "model_directory": "saved_model",
+    "results_directory": "outputs",
+    "log_file": "outputs/training.log"
+  }
+}

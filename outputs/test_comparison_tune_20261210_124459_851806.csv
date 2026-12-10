@@ -1,0 +1,4 @@
+model,run_id,accuracy,balanced_accuracy,precision,recall,f1,average_precision
+logistic_regression,20261205_122233_663016,1.0,1.0,1.0,1.0,1.0,1.0
+decision_tree,20261205_122839_590077,1.0,1.0,1.0,1.0,1.0,1.0
+random_forest,20261205_125656_500867,1.0,1.0,1.0,1.0,1.0,1.0
