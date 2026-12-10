@@ -1,0 +1,87 @@
+{
+  "model": "decision_tree",
+  "stage": "tune",
+  "model_file": "20261205_122839_590077.joblib",
+  "importance_method": "impurity-based importance",
+  "test_rows": 20000,
+  "test_metrics": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "average_precision": 1.0
+  },
+  "confusion_matrix": [
+    [
+      16019,
+      0
+    ],
+    [
+      0,
+      3981
+    ]
+  ],
+  "top_features": [
+    {
+      "feature": "categories__machine_status_2",
+      "importance": 0.4564414012125868
+    },
+    {
+      "feature": "numbers__anomaly_flag",
+      "importance": 0.4419734738887154
+    },
+    {
+      "feature": "numbers__predicted_remaining_life",
+      "importance": 0.10158512489869774
+    },
+    {
+      "feature": "numbers__humidity",
+      "importance": 0.0
+    },
+    {
+      "feature": "numbers__vibration",
+      "importance": 0.0
+    },
+    {
+      "feature": "numbers__energy_consumption",
+      "importance": 0.0
+    },
+    {
+      "feature": "numbers__temperature",
+      "importance": 0.0
+    },
+    {
+      "feature": "numbers__pressure",
+      "importance": 0.0
+    },
+    {
+      "feature": "categories__failure_type_Electrical Fault",
+      "importance": 0.0
+    },
+    {
+      "feature": "categories__failure_type_Overheating",
+      "importance": 0.0
+    },
+    {
+      "feature": "categories__failure_type_Normal",
+      "importance": 0.0
+    },
+    {
+      "feature": "categories__failure_type_Pressure Drop",
+      "importance": 0.0
+    },
+    {
+      "feature": "categories__failure_type_Vibration Issue",
+      "importance": 0.0
+    },
+    {
+      "feature": "categories__machine_status_0",
+      "importance": 0.0
+    },
+    {
+      "feature": "categories__machine_status_1",
+      "importance": 0.0
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "model": "logistic_regression",
+  "stage": "tune",
+  "model_file": "20261205_122233_663016.joblib",
+  "importance_method": "absolute coefficient magnitude",
+  "test_rows": 20000,
+  "test_metrics": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "average_precision": 1.0
+  },
+  "confusion_matrix": [
+    [
+      16019,
+      0
+    ],
+    [
+      0,
+      3981
+    ]
+  ],
+  "top_features": [
+    {
+      "feature": "categories__machine_status_2",
+      "importance": 160.68371089778668
+    },
+    {
+      "feature": "categories__machine_status_1",
+      "importance": 73.57488728844082
+    },
+    {
+      "feature": "categories__machine_status_0",
+      "importance": 73.32229457080444
+    },
+    {
+      "feature": "numbers__predicted_remaining_life",
+      "importance": 72.55768648616859
+    },
+    {
+      "feature": "categories__failure_type_Normal",
+      "importance": 35.722173368368175
+    },
+    {
+      "feature": "numbers__anomaly_flag",
+      "importance": 27.14965723603705
+    },
+    {
+      "feature": "categories__failure_type_Vibration Issue",
+      "importance": 14.655595162209364
+    },
+    {
+      "feature": "categories__failure_type_Overheating",
+      "importance": 13.298402663330318
+    },
+    {
+      "feature": "categories__failure_type_Pressure Drop",
+      "importance": 12.834972879702574
+    },
+    {
+      "feature": "categories__failure_type_Electrical Fault",
+      "importance": 8.719731701666088
+    },
+    {
+      "feature": "numbers__humidity",
+      "importance": 0.034965616125336406
+    },
+    {
+      "feature": "numbers__energy_consumption",
+      "importance": 0.012839274422602505
+    },
+    {
+      "feature": "numbers__pressure",
+      "importance": 0.011763196607086386
+    },
+    {
+      "feature": "numbers__temperature",
+      "importance": 0.010566398529053915
+    },
+    {
+      "feature": "numbers__vibration",
+      "importance": 0.007923840700293415
+    }
+  ]
+}
