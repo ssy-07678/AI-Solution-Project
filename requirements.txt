@@ -1,8 +1,9 @@
+# Use the same scikit-learn version as the submitted saved pipelines.
+scikit-learn==1.9.1
 pandas
 numpy
 matplotlib
 seaborn
-scikit-learn
 jupyterlab
 ipykernel
 joblib
