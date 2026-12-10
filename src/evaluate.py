@@ -1,14 +1,19 @@
-# Evaluate the saved models on the held-out test rows and rank the features.
+"""Evaluate saved pipelines on the held-out test rows and rank the features."""
 import argparse
 import json
 import logging
+import warnings
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import joblib
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.exceptions import InconsistentVersionWarning
 from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
 from sklearn.pipeline import Pipeline
 
@@ -21,8 +26,7 @@ TOP_FEATURES = 15   # number of features shown in the importance chart
 
 
 def find_model(config: dict[str, Any], model_name: str, stage: str, run_id: str | None = None) -> Path:
-    # Return the saved model file for the chosen model and stage: the one matching run_id,
-    # or the newest if no run_id is given. Raises FileNotFoundError if it does not exist.
+    """Find the specified saved run, or the newest run for the model and stage."""
     folder = PROJECT_ROOT / config['output']['model_directory'] / model_name / stage
     if run_id:
         files = [folder / f'{run_id}.joblib']
@@ -34,9 +38,7 @@ def find_model(config: dict[str, Any], model_name: str, stage: str, run_id: str 
 
 
 def get_importance(model: Pipeline) -> pd.DataFrame:
-    # Return the features ranked by importance, named as they are after preprocessing.
-    # Trees and forests give feature_importances_, logistic regression gives its coefficients.
-    # Raises ValueError for any other classifier.
+    """Rank transformed features using tree importance or absolute coefficients."""
     classifier = model.named_steps['classifier']
     if hasattr(classifier, 'feature_importances_'):
         values = classifier.feature_importances_
@@ -51,7 +53,7 @@ def get_importance(model: Pipeline) -> pd.DataFrame:
 
 def save_graphs(y_test: pd.Series, predictions: np.ndarray, importance: pd.DataFrame,
                 directory: Path, title: str) -> None:
-    # Save the test confusion matrix and the chart of the most important features.
+    """Save the test confusion matrix and feature importance chart."""
     fig, ax = plt.subplots(figsize=(5.5, 4.5))
     ConfusionMatrixDisplay.from_predictions(
         y_test, predictions, labels=[0, 1],
@@ -72,15 +74,32 @@ def save_graphs(y_test: pd.Series, predictions: np.ndarray, importance: pd.DataF
 
 
 def format_scores(scores: pd.Series | pd.DataFrame) -> str:
-    # Return the scores as text with four decimal places.
+    """Format scores to four decimal places for logging."""
     return scores.to_string(float_format=lambda value: f'{value:.4f}')
 
 
 def evaluate_model(name: str, stage: str, config: dict[str, Any], X_test: pd.DataFrame,
                    y_test: pd.Series, run_id: str | None = None) -> dict[str, float]:
-    # Load one saved model, score it on the test rows and save the scores, graphs and ranking.
+    """Load one saved pipeline and save its held-out metrics and diagnostics."""
     model_path = find_model(config, name, stage, run_id)
-    model = joblib.load(model_path)
+    output = config['output']
+    run_directory = PROJECT_ROOT / output['results_directory'] / name / stage / model_path.stem
+    snapshot_path = run_directory / 'config_snapshot.json'
+    # A matching training configuration prevents evaluating with a different split or feature set.
+    training_config = load_config(snapshot_path)
+    for section in ('data', 'split'):
+        if training_config[section] != config[section]:
+            raise ValueError(f'{section} settings differ from {snapshot_path}. Use the training configuration.')
+    # Saved sklearn models should be loaded with the same sklearn version used for training.
+    with warnings.catch_warnings():
+        warnings.simplefilter('error', InconsistentVersionWarning)
+        try:
+            model = joblib.load(model_path)
+        except InconsistentVersionWarning as error:
+            raise RuntimeError(f'Incompatible scikit-learn version for {model_path.name}. '
+                               'Use the training environment or retrain the model.') from error
+    if list(model.feature_names_in_) != list(X_test.columns):
+        raise ValueError(f'Feature columns do not match the saved model: {model_path}')
     predictions = model.predict(X_test)
     probabilities = model.predict_proba(X_test)[:, 1]
     metrics = calculate_metrics(y_test, predictions, probabilities)
@@ -88,14 +107,18 @@ def evaluate_model(name: str, stage: str, config: dict[str, Any], X_test: pd.Dat
     importance = get_importance(model)
 
     # Test results are saved next to the validation results of the same training run.
-    output = config['output']
-    directory = PROJECT_ROOT / output['results_directory'] / name / stage / model_path.stem / 'test'
+    directory = run_directory / 'test'
     directory.mkdir(parents=True, exist_ok=True)
     importance.to_csv(directory / 'feature_importance.csv', index=False)
+    pd.DataFrame({'row_index': X_test.index, 'actual': y_test.to_numpy(),
+                  'predicted': predictions, 'maintenance_probability': probabilities}).to_csv(
+                      directory / 'test_predictions.csv', index=False)
     title = f'{name} - {stage}'.replace('_', ' ').title()
     save_graphs(y_test, predictions, importance, directory, title)
     summary = {
         'model': name, 'stage': stage, 'model_file': model_path.name,
+        'importance_method': ('impurity-based importance' if hasattr(model.named_steps['classifier'], 'feature_importances_')
+                              else 'absolute coefficient magnitude'),
         'test_rows': len(y_test), 'test_metrics': metrics,
         'confusion_matrix': matrix.tolist(),
         'top_features': importance.head(TOP_FEATURES).to_dict('records'),
@@ -116,27 +139,35 @@ def evaluate_model(name: str, stage: str, config: dict[str, Any], X_test: pd.Dat
 
 
 def main() -> None:
-    # Load the test rows once, then evaluate the requested models.
+    """Load the test rows once and evaluate the requested saved models."""
     parser = argparse.ArgumentParser(description='Evaluate saved models on the held-out test set.')
     parser.add_argument('--model', choices=['all', *CLASSIFIERS], default='all')
-    parser.add_argument('--stage', choices=['baseline', 'tune'], default='baseline')
+    parser.add_argument('--stage', choices=['baseline', 'tune'], default='tune')
     parser.add_argument('--run-id', default=None,
-                        help='Saved run to evaluate (one model only). The newest run is used if left out.')
+                        help='Saved run ID (shared by all requested models if --model all). Defaults to newest per model.')
     parser.add_argument('--config', default='config.json', help='Path to project configuration')
     args = parser.parse_args()
-    if args.run_id and args.model == 'all':
-        parser.error('--run-id needs a single --model.')
+    if args.run_id and not args.run_id.replace('_', '').replace('-', '').isalnum():
+        parser.error('--run-id must contain only letters, numbers, underscores or hyphens.')
 
     config = load_config(args.config)
     configure_logging(PROJECT_ROOT / config['output']['log_file'])
     _, X_test, _, y_test = split_data(load_data(config), config)
     LOGGER.info('Test rows: %s | stage: %s', f'{len(X_test):,}', args.stage)
     names = list(CLASSIFIERS) if args.model == 'all' else [args.model]
-    results = {name: evaluate_model(name, args.stage, config, X_test, y_test, args.run_id)
+    # Resolve the model versions once so the comparison identifies the exact evaluated files.
+    run_ids = {name: find_model(config, name, args.stage, args.run_id).stem for name in names}
+    results = {name: evaluate_model(name, args.stage, config, X_test, y_test, run_ids[name])
                for name in names}
-    # One table with all the models side by side.
-    LOGGER.info('Test scores for all models (%s stage):\n%s', args.stage,
-                format_scores(pd.DataFrame(results).T))
+    comparison = pd.DataFrame(results).T
+    comparison.index.name = 'model'
+    comparison.insert(0, 'run_id', [run_ids[name] for name in comparison.index])
+    output = PROJECT_ROOT / config['output']['results_directory']
+    stamp = datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+    comparison_path = output / f'test_comparison_{args.stage}_{stamp}.csv'
+    comparison.to_csv(comparison_path)
+    LOGGER.info('Test scores (%s stage):\n%s', args.stage, format_scores(comparison))
+    LOGGER.info('Comparison saved to: %s', comparison_path)
 
 
 if __name__ == '__main__':
